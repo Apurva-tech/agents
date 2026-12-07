@@ -114,3 +114,11 @@ def test_seed_file_never_modified(api):
     before = SEED_PATH.read_bytes()
     api.issue_refund("ORD-1001", customer_id="cust_alice", reason="x", idempotency_key="k")
     assert SEED_PATH.read_bytes() == before
+
+
+def test_rebase_keeps_seed_cases_valid(tmp_path):
+    from order_support.store import OrderStore
+    later = NOW + timedelta(days=400)
+    api = OrderAPI(OrderStore(tmp_path / "o.json", rebase_to=later), clock=lambda: later)
+    assert api.check_refund("ORD-1001", customer_id="cust_alice").eligible
+    assert api.check_refund("ORD-1003", customer_id="cust_bob").decision is Decision.WINDOW_EXPIRED

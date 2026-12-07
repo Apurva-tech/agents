@@ -30,7 +30,9 @@ src/order_support/
   api.py                     mock API: get_order, list_orders, check_refund, issue_refund
   desk.py                    approvals (request/approve/reject) and tickets
   agent.py                   intent classifier + bounded tool loop (claude-sonnet-5-5)
-  chat.py                    minimal chat for live checks
+  app.py                     wiring for the commands below
+  chat.py / operator.py      customer chat / human approval CLI
+  demo.py                    live demo + eval
 tests/
 ```
 
@@ -51,11 +53,30 @@ Needs your own API key (`export ANTHROPIC_API_KEY=...`). Uses `claude-sonnet-5-5
 python -m order_support.chat cust_alice
 ```
 
-Seed customers: `cust_alice` (ORD-1001 delivered, ORD-1002 shipped), `cust_bob` (ORD-1003 past window, ORD-1004 refunded), `cust_carol` (ORD-1007 partly refunded). The 30-day window uses the real clock, so ORD-1001 stops being refundable after 2026-12-30.
+Approve or reject what the agent requested (as a human operator):
+
+```bash
+python -m order_support.operator list
+python -m order_support.operator --as dana approve ap_xxxx
+python -m order_support.operator reject ap_xxxx "photo shows no damage"
+python -m order_support.operator tickets
+```
+
+Delete `data/*.runtime.json` to start over.
+
+## Live demo / eval
+
+Runs 5 scripted conversations on fresh data against the real model, checks outcomes in code, then approves the valid refund:
+
+```bash
+python -m order_support.demo
+```
+
+Seed customers: `cust_alice` (ORD-1001 delivered, ORD-1002 shipped), `cust_bob` (ORD-1003 past window, ORD-1004 refunded), `cust_carol` (ORD-1007 partly refunded). Seed dates are shifted to today on first run, so the cases stay valid.
 
 ## Phases
 
 - [x] 1. Data, mock API, eligibility rules, tests
 - [x] 2. Tickets and human approval
 - [x] 3. LLM intent routing and bounded lookup loop
-- [ ] 4. CLI and evals
+- [x] 4. CLI and evals
