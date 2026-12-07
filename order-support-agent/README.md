@@ -29,6 +29,8 @@ src/order_support/
   store.py                   JSON store with atomic writes
   api.py                     mock API: get_order, list_orders, check_refund, issue_refund
   desk.py                    approvals (request/approve/reject) and tickets
+  agent.py                   intent classifier + bounded tool loop (claude-sonnet-5-5)
+  chat.py                    minimal chat for live checks
 tests/
 ```
 
@@ -41,9 +43,19 @@ pip install -e ".[dev]"
 pytest
 ```
 
+## Live chat
+
+Needs your own API key (`export ANTHROPIC_API_KEY=...`). Uses `claude-sonnet-5-5` with server-side refusal fallback on.
+
+```bash
+python -m order_support.chat cust_alice
+```
+
+Seed customers: `cust_alice` (ORD-1001 delivered, ORD-1002 shipped), `cust_bob` (ORD-1003 past window, ORD-1004 refunded), `cust_carol` (ORD-1007 partly refunded). The 30-day window uses the real clock, so ORD-1001 stops being refundable after 2026-12-30.
+
 ## Phases
 
 - [x] 1. Data, mock API, eligibility rules, tests
 - [x] 2. Tickets and human approval
-- [ ] 3. LLM intent routing and bounded lookup loop
+- [x] 3. LLM intent routing and bounded lookup loop
 - [ ] 4. CLI and evals
