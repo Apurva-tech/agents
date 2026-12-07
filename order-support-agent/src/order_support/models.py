@@ -41,8 +41,6 @@ class Order(BaseModel):
     status: OrderStatus
     items: list[LineItem]
     total_cents: int = Field(ge=0)
-    created_at: datetime
-    shipped_at: datetime | None = None
     delivered_at: datetime | None = None
     tracking_number: str | None = None
     refunds: list[Refund] = Field(default_factory=list)

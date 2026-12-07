@@ -4,6 +4,8 @@ Practice agent: customers ask about orders and request refunds.
 
 **Flow:** classify intent → `get_order` for status, or refund flow → rules check (only delivered orders) → human confirmation → refund.
 
+**Approval:** the agent can only `request_refund` (creates a pending approval). A person calls `approve` (writes the refund, using the approval ID as idempotency key) or `reject`.
+
 **Key risk:** refunding an ineligible order. Eligibility is decided in code (`rules.py`), never by the model, and `OrderAPI.issue_refund` re-checks the rules at write time.
 
 ## Refund rules
@@ -26,6 +28,7 @@ src/order_support/
   rules.py                   check_refund_eligibility()
   store.py                   JSON store with atomic writes
   api.py                     mock API: get_order, list_orders, check_refund, issue_refund
+  desk.py                    approvals (request/approve/reject) and tickets
 tests/
 ```
 
@@ -41,6 +44,6 @@ pytest
 ## Phases
 
 - [x] 1. Data, mock API, eligibility rules, tests
-- [ ] 2. Tickets and human approval
+- [x] 2. Tickets and human approval
 - [ ] 3. LLM intent routing and bounded lookup loop
 - [ ] 4. CLI and evals
