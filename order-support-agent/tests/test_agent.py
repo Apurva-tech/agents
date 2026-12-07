@@ -113,3 +113,11 @@ def test_requests_use_sonnet_with_fallbacks(desk):
     a.respond("hi")
     for c in fake.calls:
         assert c["model"] == "claude-sonnet-5-5" and c["fallbacks"] == "default"
+
+
+def test_own_key_pins_public_endpoint(monkeypatch):
+    from order_support.agent import make_client
+    monkeypatch.setenv("ORDER_AGENT_API_KEY", "sk-test")
+    monkeypatch.setenv("ANTHROPIC_BASE_URL", "http://elsewhere")
+    c = make_client()
+    assert c.api_key == "sk-test" and str(c.base_url).startswith("https://api.anthropic.com")

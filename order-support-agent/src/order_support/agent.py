@@ -10,6 +10,7 @@ Safety lives in code, not in the prompt:
 from __future__ import annotations
 
 import json
+import os
 from enum import Enum
 from typing import Any
 
@@ -21,6 +22,15 @@ from .desk import SupportDesk
 MODEL = "claude-sonnet-5-5"
 MAX_TOOL_ROUNDS = 4
 FALLBACK_BETA = "server-side-fallback-2026-07-01"
+# Own variable name, so hosts that reserve ANTHROPIC_* for other tools don't interfere.
+KEY_ENV = "ORDER_AGENT_API_KEY"
+
+
+def make_client() -> anthropic.Anthropic:
+    key = os.environ.get(KEY_ENV)
+    if key:  # explicit key: also pin the public endpoint, ignoring ANTHROPIC_BASE_URL
+        return anthropic.Anthropic(api_key=key, base_url="https://api.anthropic.com")
+    return anthropic.Anthropic()  # ANTHROPIC_API_KEY or `ant auth login`
 
 SYSTEM = """You are a customer support agent for an online shop, chatting with one signed-in customer.
 - Use tools for every fact about orders; never guess statuses, dates or amounts. Amounts are in cents; show them to the customer in dollars.
@@ -84,7 +94,7 @@ def _text(content) -> str:
 class OrderSupportAgent:
     def __init__(self, desk: SupportDesk, customer_id: str, client: Any = None, model: str = MODEL):
         self.desk, self.customer_id, self.model = desk, customer_id, model
-        self.client = client or anthropic.Anthropic()
+        self.client = client or make_client()
         self.history: list[dict] = []
         self.last_reply = ""
         self.intent = Intent.OTHER

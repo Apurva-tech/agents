@@ -47,7 +47,7 @@ pytest
 
 ## Live chat
 
-Needs your own API key (`export ANTHROPIC_API_KEY=...`). Uses `claude-sonnet-5-5` with server-side refusal fallback on.
+Needs your own API key: `ORDER_AGENT_API_KEY` (preferred; also pins `https://api.anthropic.com`) or `ANTHROPIC_API_KEY` / `ant auth login`. In Claude Code cloud sessions use `ORDER_AGENT_API_KEY`: there `ANTHROPIC_API_KEY` is not passed through and `ANTHROPIC_BASE_URL` points elsewhere. Uses `claude-sonnet-5-5` with server-side refusal fallback on.
 
 ```bash
 python -m order_support.chat cust_alice
