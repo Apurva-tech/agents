@@ -1,0 +1,5 @@
+Gamma Freight - Invoice INV-7007
+Date: 31/02/2026   USD
+Pallet  2 x 30.00 = 60.00
+Subtotal 60.00
+Total 60.00

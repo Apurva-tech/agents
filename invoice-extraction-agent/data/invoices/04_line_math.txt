@@ -1,0 +1,5 @@
+Echo Tools - Invoice INV-4004
+Date: 2026-02-03   USD
+Drill bit  5 x 10.00 = 60.00
+Subtotal 60.00
+Total 60.00

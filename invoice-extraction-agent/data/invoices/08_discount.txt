@@ -1,0 +1,6 @@
+Helix Labs - Invoice INV-8008
+Date: 2026-03-10   USD
+Reagent  10 x 10.00 = 100.00
+Subtotal 100.00
+Discount 10.00
+Total 90.00

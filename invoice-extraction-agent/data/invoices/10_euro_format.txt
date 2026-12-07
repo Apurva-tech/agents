@@ -1,0 +1,6 @@
+Juno Audit GmbH - Rechnung INV-1010
+Datum: 2026-04-01   EUR
+Audit    1 x 1.250,00 = 1.250,00
+Report   2 x   300,00 =   600,00
+Zwischensumme 1.850,00
+Gesamt 1.850,00

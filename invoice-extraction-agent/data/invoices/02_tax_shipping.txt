@@ -1,0 +1,8 @@
+Bolt Co - Invoice INV-2002
+Date: 2026-01-12   USD
+Bracket  4 x 20.00 = 80.00
+Gasket   5 x 4.00 = 20.00
+Subtotal 100.00
+Tax 8.00
+Shipping 12.00
+TOTAL 120.00

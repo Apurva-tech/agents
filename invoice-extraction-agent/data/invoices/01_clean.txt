@@ -1,0 +1,7 @@
+INVOICE INV-1001
+Acme Supplies Ltd
+Date: 2026-01-05   Due: 2026-02-04   Currency: USD
+Widget A  qty 10 @ 5.00 = 50.00
+Widget B  qty 2 @ 12.50 = 25.00
+Subtotal: 75.00
+Total: 75.00

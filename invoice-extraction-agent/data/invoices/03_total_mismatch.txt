@@ -1,0 +1,6 @@
+Delta Parts - Invoice INV-3003
+Date: 2026-02-01   USD
+Pump   3 x 10.00 = 30.00
+Valve  2 x 15.00 = 30.00
+Subtotal 60.00
+TOTAL DUE 75.00
