@@ -1,0 +1,59 @@
+{
+  "orders": [
+    {
+      "order_id": "ORD-1001", "customer_id": "cust_alice", "status": "delivered",
+      "items": [{"sku": "MUG-01", "name": "Ceramic mug", "quantity": 2, "unit_price_cents": 1499},
+                {"sku": "TEA-10", "name": "Green tea (100g)", "quantity": 2, "unit_price_cents": 1500}],
+      "total_cents": 5998,
+      "created_at": "2026-11-25T09:00:00Z", "shipped_at": "2026-11-26T15:00:00Z",
+      "delivered_at": "2026-11-30T11:00:00Z", "tracking_number": "TRK-1001", "refunds": []
+    },
+    {
+      "order_id": "ORD-1002", "customer_id": "cust_alice", "status": "shipped",
+      "items": [{"sku": "LAMP-02", "name": "Desk lamp", "quantity": 1, "unit_price_cents": 4500}],
+      "total_cents": 4500,
+      "created_at": "2026-12-02T10:00:00Z", "shipped_at": "2026-12-04T08:30:00Z",
+      "delivered_at": null, "tracking_number": "TRK-1002", "refunds": []
+    },
+    {
+      "order_id": "ORD-1003", "customer_id": "cust_bob", "status": "delivered",
+      "items": [{"sku": "BAG-07", "name": "Canvas backpack", "quantity": 1, "unit_price_cents": 7900}],
+      "total_cents": 7900,
+      "created_at": "2026-09-25T12:00:00Z", "shipped_at": "2026-09-27T12:00:00Z",
+      "delivered_at": "2026-10-01T12:00:00Z", "tracking_number": "TRK-1003", "refunds": []
+    },
+    {
+      "order_id": "ORD-1004", "customer_id": "cust_bob", "status": "delivered",
+      "items": [{"sku": "SOCK-03", "name": "Wool socks (3 pack)", "quantity": 1, "unit_price_cents": 2400}],
+      "total_cents": 2400,
+      "created_at": "2026-11-20T12:00:00Z", "shipped_at": "2026-11-21T12:00:00Z",
+      "delivered_at": "2026-11-25T12:00:00Z", "tracking_number": "TRK-1004",
+      "refunds": [{"refund_id": "rf_seed0001", "amount_cents": 2400, "reason": "Wrong size",
+                   "created_at": "2026-11-27T10:00:00Z", "idempotency_key": "seed-1004", "approval_id": null}]
+    },
+    {
+      "order_id": "ORD-1005", "customer_id": "cust_alice", "status": "processing",
+      "items": [{"sku": "BOOK-11", "name": "Cookbook", "quantity": 1, "unit_price_cents": 3200}],
+      "total_cents": 3200,
+      "created_at": "2026-12-06T18:00:00Z", "shipped_at": null,
+      "delivered_at": null, "tracking_number": null, "refunds": []
+    },
+    {
+      "order_id": "ORD-1006", "customer_id": "cust_carol", "status": "cancelled",
+      "items": [{"sku": "CHAIR-01", "name": "Folding chair", "quantity": 1, "unit_price_cents": 3900}],
+      "total_cents": 3900,
+      "created_at": "2026-11-28T12:00:00Z", "shipped_at": null,
+      "delivered_at": null, "tracking_number": null, "refunds": []
+    },
+    {
+      "order_id": "ORD-1007", "customer_id": "cust_carol", "status": "delivered",
+      "items": [{"sku": "PLANT-05", "name": "Potted fern", "quantity": 1, "unit_price_cents": 2500},
+                {"sku": "POT-02", "name": "Clay pot", "quantity": 1, "unit_price_cents": 1500}],
+      "total_cents": 4000,
+      "created_at": "2026-11-27T12:00:00Z", "shipped_at": "2026-11-28T12:00:00Z",
+      "delivered_at": "2026-12-01T12:00:00Z", "tracking_number": "TRK-1007",
+      "refunds": [{"refund_id": "rf_seed0002", "amount_cents": 1500, "reason": "Pot arrived cracked",
+                   "created_at": "2026-12-02T10:00:00Z", "idempotency_key": "seed-1007", "approval_id": null}]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+data/orders.runtime.json
+data/*.tmp
+__pycache__/
+*.egg-info/
+.venv/
+.env
+.pytest_cache/
